@@ -1,15 +1,11 @@
+/* Overrides on top of the main datalab documentation stylesheet, which is linked
+   first in `mkdocs.yml`. Keep this to what only this site needs. */
+
+/* API reference: indent each object's members under a rule, and space objects out. */
 div.doc-contents:not(.first) {
     padding-left: 25px;
-    border-left: 4px solid rgba(230, 230, 230, 0.5);
+    border-left: 4px solid var(--md-default-fg-color--lightest);
     margin-bottom: 80px;
-}
-
-.jupyter-wrapper {
-    --jp-code-font-family-default: 'Iosevka Web', monospace;
-}
-
-pre {
-    font-family: 'Iosevka Web', monospace;
 }
 
 td code {
@@ -20,13 +16,13 @@ code {
     max-height: 20em;
 }
 
-.md-grid {
-    max-width: 70rem;
+/* The example notebook (mkdocs-jupyter) sets its own code font: use Iosevka there too. */
+.jupyter-wrapper {
+    --jp-code-font-family-default: var(--md-code-font-family);
+    --jp-code-font-family: var(--md-code-font-family);
 }
 
-:root {
-    --md-text-font: "Figtree", sans-serif;
-    --md-code-font: "Iosevka Web", monospace;
-    --jp-code-font-family-default: 'Iosevka Web', monospace;
-    --jp-code-font-family: 'Iosevka Web', monospace;
+.jupyter-wrapper .jp-OutputArea-output pre {
+    font-family: var(--md-code-font-family) !important;
+    font-size: 0.8em;
 }

@@ -4,6 +4,8 @@ site_url: https://datalab-api.readthedocs.io
 
 theme:
   name: material
+  # The look is shared with the main datalab documentation: see `extra_css` below.
+  favicon: https://docs.datalab-org.io/en/latest/assets/logo.svg
   icon:
     repo: fontawesome/brands/github
   language: en
@@ -14,7 +16,7 @@ theme:
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
-      primary: amber
+      primary: custom
       accent: brown
 
     # Palette toggle for dark mode
@@ -23,14 +25,15 @@ theme:
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
-      primary: amber
+      primary: custom
       accent: brown
-  custom_dir: docs/overrides
 
   font:
-    text: Figtree
-    features:
-      - content.code.copy
+    text: Geist
+    code: Iosevka Web
+
+  features:
+    - content.code.copy
 
 repo_name: datalab-org/datalab-api
 repo_url: https://github.com/datalab-org/datalab-api
@@ -44,6 +47,8 @@ extra:
 
 markdown_extensions:
   - admonition
+  - attr_list
+  - md_in_html
   - pymdownx.details
   - pymdownx.highlight
   - pymdownx.superfences:
@@ -60,7 +65,12 @@ markdown_extensions:
   - toc:
       permalink: true
 
+# The stylesheet of the main datalab documentation (`pydatalab/docs/css/reference.css`
+# in the datalab repository), linked rather than copied so the two sites stay in step;
+# it also loads the Iosevka fonts. Styling shared with other datalab docs belongs
+# there. Only what is specific to this site goes in the local overrides.
 extra_css:
+  - https://docs.datalab-org.io/en/latest/css/reference.css
   - css/reference.css
 
 plugins:
