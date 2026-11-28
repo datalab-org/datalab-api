@@ -1,4 +1,9 @@
-# <div align="center"><i>datalab</i> Python API</div>
+<div align="center" class="home-logo" markdown>
+![datalab logo](https://docs.datalab-org.io/en/latest/assets/logo.svg#only-light){ width="160" }
+![datalab logo](https://docs.datalab-org.io/en/latest/assets/logo-dark.svg#only-dark){ width="160" }
+</div>
+
+# The *datalab* Python API { .home-title }
 
 <div align="center">
 <a href="https://pypi.org/datalab-api"><img src="https://img.shields.io/pypi/v/datalab-api?logo=pypi&label=PyPI" /></a>
