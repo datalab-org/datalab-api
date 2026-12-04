@@ -1,10 +1,14 @@
-<div align="center" class="home-logo" markdown>
-![datalab logo](https://docs.datalab-org.io/en/latest/assets/logo.svg#only-light){ width="160" }
-![datalab logo](https://docs.datalab-org.io/en/latest/assets/logo-dark.svg#only-dark){ width="160" }
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://docs.datalab-org.io/en/latest/assets/logo-dark.svg">
+  <img alt="datalab logo" src="https://docs.datalab-org.io/en/latest/assets/logo.svg" width="160">
+</picture>
 </div>
 
-# The *datalab* Python API { .home-title }
+<h1 align="center">The <i>datalab</i> Python API</h1>
 
+<!-- The docs home page (docs/index.md) has its own header and includes the README from here on. -->
+<!-- --8<-- [start:body] -->
 <div align="center">
 <a href="https://pypi.org/datalab-api"><img src="https://img.shields.io/pypi/v/datalab-api?logo=pypi&label=PyPI" /></a>
 <a href="https://github.com/datalab-org/datalab-api?tab=MIT-1-ov-file#MIT-1-ov-file"><img src="https://img.shields.io/github/license/datalab-org/datalab-api" /></a>
@@ -157,3 +161,4 @@ datalab > get samples demo-api.datalab-org.io --page-limit 2
 │  S   │ test12331231312 │ grey:GFSUQM │                                │       1 │             │ Matthew Evans │
 └──────┴─────────────────┴─────────────┴────────────────────────────────┴─────────┴─────────────┴───────────────┘
 ```
+<!-- --8<-- [end:body] -->
