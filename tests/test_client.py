@@ -11,7 +11,7 @@ from datalab_api._base import DatalabAPIError
 def test_redirect_url(mocked_api, mocked_ui, fake_api_url, fake_ui_url):
     with pytest.warns(
         UserWarning,
-        match="^Found API URL https://api.datalab.industries in HTML meta tag. Creating client with this URL instead.$",
+        match="^Found API URL https://api.example.org in HTML meta tag. Creating client with this URL instead.$",
     ):
         client = DatalabClient(fake_ui_url)
 
@@ -56,7 +56,7 @@ def test_sample_operations(mocked_api, fake_api_url):
 
 @respx.mock
 def test_collection_get(fake_api_url, mocked_api):
-    with DatalabClient("https://api.datalab.industries") as client:
+    with DatalabClient("https://api.example.org") as client:
         assert mocked_api["api"].called
         assert mocked_api["info"].called
         assert mocked_api["info-blocks"].called
@@ -67,7 +67,7 @@ def test_collection_get(fake_api_url, mocked_api):
 
 @respx.mock
 def test_group_get(fake_api_url, mocked_api):
-    with DatalabClient("https://api.datalab.industries") as client:
+    with DatalabClient("https://api.example.org") as client:
         assert mocked_api["api"].called
         assert mocked_api["info"].called
         assert mocked_api["info-blocks"].called
