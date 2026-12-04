@@ -13,12 +13,12 @@ import respx  # noqa: E402
 
 @fixture
 def fake_api_url():
-    return "https://api.datalab.industries"
+    return "https://api.example.org"
 
 
 @fixture
 def fake_ui_url():
-    return "https://ui.datalab.industries"
+    return "https://ui.example.org"
 
 
 @fixture
@@ -296,9 +296,18 @@ def fake_sample_json():
 """)
 
 
-@fixture
-def fake_ui_html():
-    """Returns a mocked HTML response from the Datalab UI that includes a metadata tag for a fake API URL."""
+@fixture(
+    params=[
+        '<meta name="x_datalab_api_url" content="https://api.example.org">',
+        '<meta name="x_datalab_api_url" content="https://api.example.org" />',
+    ],
+    ids=["vue-cli", "vite"],
+)
+def fake_ui_html(request):
+    """Returns a mocked HTML response from the Datalab UI that includes a metadata tag for a fake API URL.
+
+    Parametrized over the tag as written by the old Vue CLI build and by the Vite build (datalab 0.8+).
+    """
     return """<!doctype html>
 <html lang="">
   <head>
@@ -317,7 +326,7 @@ def fake_ui_html():
       src="https://cdn.bokeh.org/bokeh/release/bokeh-widgets-2.4.3.min.js"
       crossorigin="anonymous"
     ></script>
-  <meta name="x_datalab_api_url" content="https://api.datalab.industries"><script defer src="/js/chunk-vendors.js"></script><script defer src="/js/app.js"></script></head>
+  {meta_tag}<script defer src="/js/chunk-vendors.js"></script><script defer src="/js/app.js"></script></head>
   <body>
     <noscript>
       <strong
@@ -328,7 +337,7 @@ def fake_ui_html():
     <div id="app"></div>
     <!-- built files will be auto injected -->
   </body>
-</html>"""
+</html>""".replace("{meta_tag}", request.param)
 
 
 @fixture

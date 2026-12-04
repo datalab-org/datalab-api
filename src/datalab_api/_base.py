@@ -128,7 +128,7 @@ class BaseDatalabClient(metaclass=AutoPrettyPrint):
         """
         response = httpx2.get(self.datalab_api_url)
         match = re.search(
-            r'<meta name="x_datalab_api_url" content="(.*?)">',
+            r'<meta\s+name="x_datalab_api_url"\s+content="([^"]*)"\s*/?>',
             response.text,
             re.IGNORECASE,
         )
